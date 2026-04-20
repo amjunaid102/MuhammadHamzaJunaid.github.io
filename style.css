@@ -1,0 +1,310 @@
+/* ================================================================
+GENERAL
+================================================================ */
+
+:root {
+  --primary-color: #6350a2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.page-width {
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.bg-black {
+    background-color: #0b0b0b;
+}
+
+.typing-text-animation {
+  white-space: nowrap;
+  display: inline-block;
+  position: relative;
+}
+
+.typing-text-animation::after {
+  content: "|";
+  position: absolute;
+  right: -15px;
+  animation: blink 0.7s infinite;
+}
+
+.typing-text-animation::after {
+  content: "|";
+  margin-left: 2px;
+  animation: blink 0.7s infinite;
+  color: currentColor;
+}
+
+.up-down {
+    -webkit-animation: up-down 1s infinite alternate;
+    animation: up-down 1s infinite alternate;
+}
+
+@-webkit-keyframes up-down {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes up-down {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ================================================================
+HEADER
+================================================================ */
+
+header.header {
+    max-width: 100%;
+    width: 100%;
+}
+
+header.header .header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+}
+
+header.header .header-wrapper > * {
+    max-width: 33.33%;
+    width: 100%;
+}
+
+header.header .header-logo {
+    width: auto;
+    height: 50px;
+}
+
+header.header .header-nav-wrapper ul.header-mainmenu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+header.header .header-nav-wrapper ul.header-mainmenu > li {
+    position: relative;
+    margin: 10px 4px;
+}
+
+header.header .header-nav-wrapper ul.header-mainmenu > li > a {
+    padding: 4px 12px;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+}
+
+header.header .header-nav-wrapper ul.header-mainmenu > li:hover > a {
+    color: var(--primary-color);
+    background-color: rgba(99, 80, 162, 0.1);
+}
+
+header.header .header-wrapper .header-right {
+    display: flex;
+    justify-content: end;
+    flex-wrap: nowrap;
+    gap: 25px;
+}
+
+header.header .header-socials-wrapper .header-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+header.header .header-socials-wrapper .header-social-links a {
+    width: 40px;
+    height: 40px;
+    color: #ffffff;
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.062745098);
+    border-radius: 100%;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+header.header .header-socials-wrapper .header-social-links a::after {
+    content: " ";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.06;
+    transform: scale(0);
+    z-index: -1;
+    border-radius: 100px;
+    background: var(--primary-color);
+    transition: 0.4s;
+}
+
+header.header .header-socials-wrapper .header-social-links a:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+header.header .header-drawer-menu .header-drawer-btn {
+    width: 40px;
+    height: 40px;
+    color: #ffffff;
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    z-index: 1;
+    background: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 100%;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+header.header .header-drawer-menu .header-drawer-btn::after {
+    content: " ";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transform: scale(0);
+    z-index: -1;
+    border-radius: 100px;
+    color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.062745098);
+    transition: 0.4s;
+}
+
+header.header .header-drawer-menu .header-drawer-btn:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+header.header .header-drawer-menu .header-drawer-btn:hover {
+    background: rgba(255, 255, 255, 0.062745098);
+    border: 2px solid var(--primary-color);
+}
+
+/* ================================================================
+HERO SECTION
+================================================================ */
+
+.section.section-hero {
+    position: relative;
+    color: #ffffff;
+}
+
+.section.section-hero img.hero-banner-img {
+    width: 100%;
+    height: auto;
+}
+
+.section.section-hero .container .container-flex {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 100%;
+    display: flex;
+}
+
+.section.section-hero .container .container-flex .content-container {
+    position: relative;
+    max-width: 50%;
+    width: 100%;
+}
+
+.section.section-hero .container .container-flex .content-container:first-child {
+    margin: 50px;
+    padding: 50px;
+    border-radius: 6px;
+    backdrop-filter: blur(15px);
+}
+
+.section.section-hero .container .container-flex .content-container span.subheading {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 38px;
+    text-transform: uppercase;
+}
+
+.section.section-hero .container .container-flex .content-container .main-heading {
+    font-size: 54px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.section.section-hero .container .container-flex .content-container .main-heading .typing-text-animation {
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+.section.section-hero .container .container-flex .content-container img.hero-avatar-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 100%;
+    width: auto;
+    z-index: 1;
+}
+
+.section.section-hero .container .container-flex .content-container h2.hero-animation-title {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    font-size: 70px;
+    margin: 0;
+}
+
+.section.section-hero .container .container-flex .content-container .hero-animation-title:first-child {
+    position: absolute;
+    top: 0;
+}
+
+.section.section-hero .container .container-flex .content-container .hero-animation-title:last-child {
+    -webkit-text-stroke: 1px #ffffff;
+    color: transparent;
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+}
